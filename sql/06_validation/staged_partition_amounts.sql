@@ -1,0 +1,2 @@
+WITH staged AS (SELECT COALESCE(SUM(net_sales),0) n,COALESCE(SUM(tax),0) t,COALESCE(SUM(total_amount),0) a FROM silver.transactions_staged), combined AS (SELECT net_sales,tax,total_amount FROM silver.transactions UNION ALL SELECT net_sales,tax,total_amount FROM audit.transaction_exceptions), totals AS (SELECT COALESCE(SUM(net_sales),0) n,COALESCE(SUM(tax),0) t,COALESCE(SUM(total_amount),0) a FROM combined)
+SELECT CASE WHEN staged.n=totals.n AND staged.t=totals.t AND staged.a=totals.a THEN 0 ELSE 1 END FROM staged CROSS JOIN totals;

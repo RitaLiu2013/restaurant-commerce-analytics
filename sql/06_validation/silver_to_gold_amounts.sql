@@ -1,0 +1,1 @@
+WITH s AS (SELECT SUM(net_sales) n,SUM(tax) t,SUM(total_amount) a FROM silver.transactions), g AS (SELECT SUM(net_sales) n,SUM(tax) t,SUM(total_amount) a FROM gold.fact_receipts) SELECT CASE WHEN s.n=g.n AND s.t=g.t AND s.a=g.a THEN 0 ELSE 1 END FROM s CROSS JOIN g;

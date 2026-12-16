@@ -1,0 +1,2 @@
+WITH raw AS (SELECT SUM(TRY_CAST(NetSales AS DECIMAL(24,6))) AS n,SUM(TRY_CAST(Tax AS DECIMAL(24,6))) AS t,SUM(TRY_CAST(TotalAmount AS DECIMAL(24,6))) AS a FROM bronze.transactions), staged AS (SELECT SUM(net_sales) AS n,SUM(tax) AS t,SUM(total_amount) AS a FROM silver.transactions_staged)
+SELECT CASE WHEN raw.n=staged.n AND raw.t=staged.t AND raw.a=staged.a THEN 0 ELSE 1 END FROM raw CROSS JOIN staged;

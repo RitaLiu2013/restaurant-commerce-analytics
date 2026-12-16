@@ -1,0 +1,1 @@
+WITH f AS (SELECT COUNT(*) c,SUM(net_sales) n,SUM(tax) t,SUM(total_amount) a FROM gold.fact_receipts), r AS (SELECT SUM(transaction_count) c,SUM(net_sales) n,SUM(total_tax) t,SUM(total_transaction_value) a FROM gold.monthly_outlet_performance) SELECT CASE WHEN f.c=r.c AND f.n=r.n AND f.t=r.t AND f.a=r.a THEN 0 ELSE 1 END FROM f CROSS JOIN r;

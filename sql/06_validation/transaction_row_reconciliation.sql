@@ -1,0 +1,1 @@
+SELECT CASE WHEN (SELECT COUNT(*) FROM bronze.transactions)=(SELECT COUNT(*) FROM silver.transactions_staged) AND (SELECT COUNT(*) FROM silver.transactions_staged)=(SELECT COUNT(*) FROM silver.transactions)+(SELECT COUNT(*) FROM audit.transaction_exceptions) AND (SELECT COUNT(*) FROM silver.transactions)=(SELECT COUNT(*) FROM gold.fact_receipts) THEN 0 ELSE 1 END;
