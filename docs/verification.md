@@ -1,8 +1,8 @@
 # Verification results
 
-## Local execution — 16 December 2026
+## Execution and validation — 16 December 2026
 
-Environment: macOS, Python 3.12.11, DuckDB 2.0.1.
+Local environment: macOS, Python 3.12.11, DuckDB 2.0.1.
 
 | Check | Result |
 |---|---|
@@ -53,4 +53,6 @@ The last command requires the original CSV files. Use `artifacts/real/latest.jso
 
 ## Release scope
 
-The local full-refresh pipeline, receipt-level reporting model and notebook analysis have been verified. GitHub Actions has not yet been verified. Source data and generated files remain outside version control. Product-level mapping, Power BI dashboards, subscription analytics and scheduled cloud execution are future work.
+The full-refresh pipeline, receipt-level reporting model and notebook analysis have been verified locally. The integration tests and synthetic-data pipeline have also passed on GitHub Actions.
+
+Source data and generated files remain outside version control. Future development will focus on receipt-to-product mapping, Power BI dashboards, subscription analytics and scheduled cloud execution.
