@@ -12,7 +12,7 @@ Environment: macOS, Python 3.12.11, DuckDB 2.0.1.
 | Core table-count regression checks | 5/5 passed |
 | Notebooks | 6/6 executed successfully |
 | Additional transaction and catalogue investigations | 4/4 executed successfully |
-| GitHub Actions | Pending |
+| GitHub Actions | Passed |
 
 The integration tests cover valid inputs, repeat execution, duplicate receipt rejection, invalid monetary amounts and schema changes. The repeat-run test initially encountered a macOS symbolic-link path comparison issue. Resolving both paths corrected the assertion; the four tests then passed.
 
