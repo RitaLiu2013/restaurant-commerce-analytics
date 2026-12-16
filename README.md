@@ -100,7 +100,7 @@ The 19 SQL checks cover unique keys, missing dimension references, row counts, f
 | Core table-count regression checks | 5/5 passed |
 | Quarantined real-data receipts | 0 |
 
-Verified on macOS with Python 3.12.11 and DuckDB 2.0.1. The original analytical results were reproduced after restructuring the pipeline. GitHub Actions verification is pending.
+Verified locally on macOS with Python 3.12.11 and DuckDB 2.0.1. The refactored pipeline reproduced the original analytical results. The integration tests and synthetic-data pipeline also passed on GitHub Actions.
 
 ## Running the project
 
